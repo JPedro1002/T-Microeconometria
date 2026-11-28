@@ -1,0 +1,20 @@
+# Dados: nunca vão para o GitHub (o enunciado exige)
+input/*
+!input/.gitkeep
+tmp/*
+!tmp/.gitkeep
+
+# R / RStudio
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+*.Rproj.user
+
+# Credenciais (BigQuery etc.)
+*.json
+.Renviron
+
+# Sistema
+.DS_Store
+Thumbs.db
