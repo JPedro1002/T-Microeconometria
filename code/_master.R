@@ -1,6 +1,6 @@
 # =============================================================================
-# Master, Grupo [NOME], Microeconometria (Graduacao) 2026.2
-# Autores: Joao Lopes e [dupla]
+# Master, Microeconometria (Graduacao) 2026.2
+# Autores: Joao Lopes e João Guilherme Dias
 # Roda todo o trabalho, na ordem. Abrir o projeto pelo microeconometria.Rproj.
 # =============================================================================
 
