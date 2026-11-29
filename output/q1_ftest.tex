@@ -1,0 +1,35 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Teste conjunto de balanceamento: regressão de progresa sobre características pré-programa},
+note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+note{ }={Erros-padrão clusterizados por localidade entre parênteses.},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]},
+hline{2}={1-2}{solid, black, 0.05em},
+hline{14}={1-2}{solid, black, 0.05em},
+hline{1}={1-2}{solid, black, 0.08em},
+hline{18}={1-2}{solid, black, 0.08em},
+column{2}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& Progresa \\
+(Intercept) & \num{0.671}*** \\
+& (\num{0.068}) \\
+Idade da criança & \num{0.000} \\
+& (\num{0.001}) \\
+Escolaridade do chefe (anos) & \num{0.001} \\
+& (\num{0.005}) \\
+Idade do chefe & \num{-0.001} \\
+& (\num{0.001}) \\
+Tamanho do domicílio & \num{-0.000} \\
+& (\num{0.004}) \\
+Distância até escola secundária (km) & \num{-0.003} \\
+& (\num{0.013}) \\
+Num.Obs. & \num{32691} \\
+R2 & \num{0.001} \\
+F conjunto & 1.02 \\
+p-valor (F) & 0.402 \\
+\end{talltblr}
+\end{table}

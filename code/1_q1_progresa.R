@@ -89,7 +89,7 @@ modelsummary(
   add_rows = linhas_f,
   title = "Teste conjunto de balanceamento: regressão de progresa sobre características pré-programa",
   notes = "Erros-padrão clusterizados por localidade entre parênteses.",
-  output = "q1_ftest.tex"
+  output = file.path(OUTDIR, "q1_ftest.tex")
 )
 
 # --- 4. Item 3: ITT ------------------------------------------------------------
