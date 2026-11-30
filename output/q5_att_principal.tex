@@ -1,0 +1,23 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Efeito da entrada da PrEP na APS sobre usuarios novos (Callaway-Sant'Anna)},
+note{}={Desfechos em log(1+n). Painel municipio x trimestre, 2022T1-2025T4.},
+note{ }={Controles: nao-tratados-ainda; periodo-base universal. EP clusterizado por municipio entre parenteses.},
+note{  }={* p<0,10; ** p<0,05; *** p<0,01.},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.08em},
+hline{7}={1-4}{solid, black, 0.08em},
+column{1-4}={}{halign=l},
+}                     %% tabularray inner close
+& Total de novos & Novos via APS & Novos fora da APS \\
+ATT (CS) & -0,031 & 0,227* & -0,002 \\
+& (0,116) & (0,130) & (0,100) \\
+N de municipios & 77 & 77 & 77 \\
+p-valor Wald: todos os leads & 0,294 & 0,021 & 0,251 \\
+p-valor Wald: leads -4 a -2 & 0,509 & 0,025 & 0,945 \\
+\end{talltblr}
+\end{table}
