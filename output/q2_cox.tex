@@ -1,0 +1,37 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={+ p \num{< 0.1}, * p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]},
+hline{2}={1-2}{solid, black, 0.05em},
+hline{20}={1-2}{solid, black, 0.05em},
+hline{1}={1-2}{solid, black, 0.08em},
+hline{21}={1-2}{solid, black, 0.08em},
+column{2}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& Cox (hazard ratios) \\
+log\_sal & \num{0.653}*** \\
+& (\num{0.017}) \\
+educFund. completo & \num{0.796}*** \\
+& (\num{0.046}) \\
+educMedio completo & \num{0.999} \\
+& (\num{0.051}) \\
+educSuperior completo & \num{0.952} \\
+& (\num{0.058}) \\
+idade & \num{0.993}*** \\
+& (\num{0.001}) \\
+mulher & \num{0.957}+ \\
+& (\num{0.025}) \\
+tam\_estab20 a 99 & \num{0.801}*** \\
+& (\num{0.025}) \\
+tam\_estab100 a 499 & \num{0.779}*** \\
+& (\num{0.028}) \\
+tam\_estab500 ou mais & \num{0.553}*** \\
+& (\num{0.020}) \\
+Num.Obs. & \num{18544} \\
+\end{talltblr}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Teste de log-rank: homens vs. mulheres},
+note{}={Qui-quadrado = 2.36, 1 grau de liberdade, p-valor = 0.124.},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.08em},
+hline{4}={1-4}{solid, black, 0.08em},
+column{1-4}={}{halign=l},
+}                     %% tabularray inner close
+Grupo & Vínculos & Desligamentos observados & Desligamentos esperados \\
+Homens & \num{10468.0} & \num{3736.0} & \num{3797.5} \\
+Mulheres & \num{8076.0} & \num{2856.0} & \num{2794.5} \\
+\end{talltblr}
+\end{table}

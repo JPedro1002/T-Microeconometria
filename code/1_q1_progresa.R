@@ -5,7 +5,7 @@
 # Data:     28/11/2026
 # Inputs:   input/progresa_sample.csv
 # Outputs:  output/q1_balanceamento.tex, output/q1_itt.tex,
-#           output/q1_heterogeneidade.pdf, output/q1_mht.tex, output/q1_poder.tex
+#           output/q1_heterogeneidade.jpeg, output/q1_mht.tex, output/q1_poder.tex
 # =============================================================================
 # Rodar a partir do _master.R (caminhos INPDIR, TMPDIR, OUTDIR definidos la).
 # Base: 2 ondas (1997 = linha de base, antes do programa; 1998 = pos-tratamento).
@@ -139,7 +139,7 @@ fig_het <- ggplot(het, aes(x = faixa, y = tau, colour = sexo_lbl)) +
   theme_minimal() +
   theme(legend.position = "bottom")
 fig_het
-ggsave(file.path(OUTDIR, "q1_heterogeneidade.pdf"), fig_het, width = 6, height = 4)
+ggsave(file.path(OUTDIR, "q1_heterogeneidade.jpeg"), fig_het, width = 6, height = 4, dpi = 300)
 
 mht <- het |>
   transmute(Subgrupo = paste(sexo_lbl, faixa), ITT = tau, `p original` = p,

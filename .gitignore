@@ -19,9 +19,5 @@ tmp/*
 .DS_Store
 Thumbs.db
 
-# Q5: bases brutas grandes (redundante com input/*, mas explicito)
-input/*.csv
-input/*.zip
-
 # Graficos gerados ao rodar R pelo terminal (Rscript)
 Rplots.pdf

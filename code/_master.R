@@ -9,7 +9,7 @@ if (!require("pacman")) install.packages("pacman")
 # tidyverse por ultimo, para dplyr vencer os conflitos de nomes
 pacman::p_load(here, haven, modelsummary, fixest, car, pwr, marginaleffects,
                survival, MatchIt, cobalt, DoubleML, mlr3, mlr3learners, ranger,
-               did, HonestDiD, data.table, tidyverse)
+               did, tidyverse)
 
 set.seed(20261203)
 
@@ -25,5 +25,3 @@ source(file.path(CODDIR, "2_q2_rais.R"))
 source(file.path(CODDIR, "3_q3_matching_dml.R"))
 source(file.path(CODDIR, "4_q4_mais_medicos.R"))
 source(file.path(CODDIR, "5_q5_mini_artigo.R"))
-
-

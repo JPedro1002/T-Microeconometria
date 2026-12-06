@@ -17,7 +17,7 @@ Aluno representante na entrega (Classroom): *nome*
 | Q2 | RAIS Vínculos 2019, município do Rio de Janeiro | basedosdados.org (`br_me_rais.microdados_vinculos`) | *preencher* |
 | Q3 | PNAD Contínua 2019, visita anual | basedosdados.org / IBGE | *preencher* |
 | Q4 | SIA-SUS 2010–2018 + adesão ao Mais Médicos | basedosdados.org / *fonte da adesão* | *preencher* |
-| Q5 | Painel de monitoramento da PrEP: dispensações até 31/12/2025 | Ministério da Saúde (dicionário em `misc/`) | `Disp_PrEP_2025.csv` (o `Banco_PrEP_2025.csv` não é usado na estimação) |
+| Q5 | *Mini-artigo* | *preencher* | *preencher* |
 
 Os dados originais ficam em `input/` e nunca são alterados. `input/` e `tmp/` estão no `.gitignore`.
 
@@ -43,5 +43,5 @@ Os dados originais ficam em `input/` e nunca são alterados. `input/` e `tmp/` e
    2. `2_q2_rais.R`
    3. `3_q3_matching_dml.R`
    4. `4_q4_mais_medicos.R`
-   5. `5_q5_mini_artigo.R` (desenho em `RESEARCH_BRIEF.md`; na primeira execução lê o CSV de ~280 MB e grava `tmp/q5_base.rds`)
+   5. `5_q5_mini_artigo.R`
 # T-Microeconometria
