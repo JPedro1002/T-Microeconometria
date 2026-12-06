@@ -1,0 +1,19 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Bolsa Família e frequência escolar},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+width={1\linewidth},
+colspec={X[0.21]X[0.15]X[0.19]X[0.17]X[0.14]X[0.14]},
+hline{2}={1-6}{solid, black, 0.05em},
+hline{1}={1-6}{solid, black, 0.08em},
+hline{5}={1-6}{solid, black, 0.08em},
+column{1-6}={}{halign=l},
+}                     %% tabularray inner close
+Medida & MQO simples & MQO com controles & Matching (ATT) & IPW (ATE) & DML (PLR) \\
+Bolsa Família & 0.002 & 0.010 & 0.011 & 0.006 & 0.011 \\
+Erro-padrão & (0.001) & (0.002) & (0.002) & (0.001) & (0.002) \\
+Observações & 50490 & 50490 & 23890 & 50490 & 50490 \\
+\end{talltblr}
+\end{table}
