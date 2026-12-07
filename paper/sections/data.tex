@@ -1,0 +1,37 @@
+% =============================================================================
+% data.tex -- Dados e amostra
+% =============================================================================
+
+\section{Dados}
+\label{sec:dados}
+
+Usamos o questionário da amostra do Censo Demográfico de 2010 (arquivo de
+pessoas), obtido com o pacote \texttt{censobr} \citep{censobr}. Como o
+Censo não traz a data de nascimento de cada filho, identificamos os filhos
+de cada mulher pelo parentesco com o responsável pelo domicílio e os
+ordenamos pela idade. Isso só é possível quando a mãe é a responsável
+(filhos do casal ou só dela) ou a cônjuge (filhos do casal ou enteados do
+responsável).
+
+A amostra é construída em etapas. Partimos de 1.675.507 mulheres de 21 a
+35 anos, responsáveis ou cônjuges (exceto casais do mesmo sexo). O limite
+de 35 anos e a exigência de que o filho mais velho tenha menos de 18 anos
+reduzem o risco de que o primeiro filho já tenha saído de casa. Ficam
+757.011 mães com dois filhos ou mais no domicílio. Excluímos ligações
+implausíveis (idade da mãe ao primeiro filho abaixo de 15 anos) e gêmeos no
+segundo parto, cujo terceiro filho não depende da composição por sexo,
+chegando a 727.773 mães (amostra completa). Na amostra principal, seguindo
+\citet{angrist1998}, mantemos só as mães cujo número de filhos nascidos
+vivos é igual ao número de filhos no domicílio: 609.476 mães (84\%). Assim,
+os dois filhos mais velhos observados são de fato os dois primeiros e
+nenhum filho nascido vivo mora fora do domicílio (por exemplo, com o pai).
+
+A variável endógena indica três filhos ou mais (34,7\% da amostra
+principal, com peso). Os resultados vêm da pergunta sobre a vida conjugal:
+(i) \emph{sem cônjuge}, a mãe não vive com cônjuge ou companheiro (10,9\%);
+(ii) \emph{separada ou divorciada}, já viveu em união, não vive mais e não
+é viúva (9,2\%); e (iii) \emph{nunca viveu em união}, nunca viveu com
+cônjuge e é solteira (1,1\%). Os controles são o sexo do primeiro filho, a
+idade da mãe, a idade da mãe ao primeiro filho, a cor ou raça e efeitos
+fixos de UF. Todas as estimativas usam o peso amostral do Censo e foram
+feitas com o pacote \texttt{fixest} \citep{fixest}.

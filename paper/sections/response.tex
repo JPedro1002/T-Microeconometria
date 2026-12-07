@@ -1,0 +1,60 @@
+% =============================================================================
+% response.tex -- Resposta ao parecerista
+% Pareceres em quality_reports/ (brutal-reviewer rodada 1 e seguintes).
+% Diagnosticos e decisoes: prompts 6 e 7 do prompts.md.
+% =============================================================================
+
+\section{Resposta ao parecerista}
+\label{sec:resposta}
+
+O \texttt{/brutal-reviewer}, rodado sobre a estratégia de identificação,
+apontou uma falha FATAL e seis MAJOR. Respondemos às três mais importantes.
+
+\paragraph{1. Seleção pela guarda dos filhos (FATAL).} \emph{Crítica:} a
+entrada na amostra depende dos filhos que moram com a mãe; se meninos vão
+mais para a casa do pai depois da separação, mães MM separadas saem da
+amostra. \emph{Diagnóstico:} concordamos. Na amostra completa, dois meninos
+reduzem em 0,7 p.p. a chance de um menino morar fora e aumentam em 1,3 p.p.
+a de uma menina; duas meninas aumentam em 2,1 p.p. a de um menino morar
+fora (\cref{tab:selecao}). \emph{Resposta:} depois do parecer, a amostra
+principal passou a exigir todos os filhos nascidos vivos no domicílio
+\citep{angrist1998}. A estimativa principal vai de 0,013 para 0,038, e a
+diferença entre os instrumentos cai pela metade. O filtro também seleciona
+(o Revisor~2 apontou isso), mas pouco: dois meninos reduzem em 0,3 p.p. a
+chance de entrar na amostra, em que estão 84\% das mães, e a conclusão é a
+mesma nas duas amostras. \emph{Onde:} Seções~\ref{sec:dados}
+e~\ref{sec:duas_meninas}; \cref{tab:robustez} (Painéis~A e~B)
+e~\cref{tab:selecao}.
+
+\paragraph{2. Medida da variável endógena (MAJOR).} \emph{Crítica:} os
+``dois primeiros filhos'' são os mais velhos presentes, e parte deles é de
+outra união, caso em que a separação pode ter vindo antes do terceiro
+filho. \emph{Diagnóstico:} concordamos em parte. O filtro da crítica~1
+resolve a ordem dos filhos. Usar só filhos do casal atual não é viável:
+mães sem cônjuge no domicílio não têm filhos registrados como ``do
+responsável e do cônjuge'', e o resultado seria zero para todas.
+\emph{Resposta:} excluímos as famílias recompostas (mãe com cônjuge e filho
+de outra relação); o efeito principal fica em 0,059 (0,045), sem mudar a
+conclusão. \emph{Onde:} \cref{tab:robustez}, Painel~C.
+
+\paragraph{3. Especificação escolhida depois de ver os dados e balanceamento
+no contraste errado (MAJOR).} \emph{Crítica:} a especificação com dois
+meninos foi escolhida depois das estimativas, sem correção para testes
+múltiplos, e o balanceamento comparava mesmo sexo com misto, e não MM com
+MF. \emph{Diagnóstico:} concordamos com a transparência e com o
+balanceamento; discordamos de que seja \emph{p-hacking}, pois a
+especificação principal é a de menor estimativa e a única não significativa.
+\emph{Resposta:} reportamos as três especificações lado a lado; com a
+correção de \citet{holm1979} para os três resultados, os $p$-valores da
+principal vão a 0,99. O balanceamento entre MM e MF passou para o texto e
+rejeita ($p = 0{,}009$) pela idade ao primeiro filho (18 dias); sem esse
+controle, a estimativa vai de 0,038 para 0,030. \emph{Onde:}
+\cref{sec:estrategia}; \cref{tab:resultados,tab:balanceamento,tab:balanceamento_ap};
+\cref{tab:robustez}, Painel~D.
+
+\paragraph{Outras.} Agrupando os erros por município, que contém as áreas
+de ponderação do Censo, o erro-padrão principal vai de 0,041 para 0,039
+(\cref{tab:robustez}, Painel~E). Como o nulo era lido como informativo
+(também pelo Revisor~2), reportamos o efeito mínimo detectável e não
+usamos a não rejeição da sobreidentificação como prova de que os
+instrumentos coincidem.

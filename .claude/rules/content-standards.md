@@ -1,0 +1,371 @@
+---
+paths:
+  - "**/*.R"
+  - "**/*.py"
+  - "**/*.jl"
+  - "**/*.do"
+  - "**/*.tex"
+  - "paper/tables/**"
+  - "paper/figures/**"
+  - "master_supporting_docs/**"
+  - "explorations/**"
+---
+
+# Content Standards: Tables, Figures, PDFs, and Explorations
+
+---
+
+## 1. Table Standards
+
+**Target:** Publication-quality tables using standard economics formatting (booktabs rules, no vertical rules).
+
+Table 1, the table and figure wrappers, and float placement follow `.claude/rules/paper-organization.md`
+(house style). This section covers the tabular body: rules, coefficient display, labels, panels, and
+export. R/Python/Julia scripts export a bare `tabular`; `main.tex` wraps it.
+
+Journal-specific conventions (significance stars, note format) adapt to the target journal — see journal-profiles.md.
+
+### No In-Table Titles or Notes
+
+- **Never** embed titles inside the table body or as a table header row
+- **Never** embed notes, sources, or footnotes inside the table itself
+- Table numbering, titles, and notes are added in LaTeX via `\caption{}` and `\begin{tablenotes}` (or tabularray's `note{}` key)
+- The file name and folder identify what the table contains
+
+### Three-Line Format (Booktabs)
+
+Every table uses exactly three horizontal rules and **zero vertical lines**:
+
+```latex
+\begin{tabular}{lcccc}
+\toprule
+            & (1)     & (2)     & (3)     & (4)     \\
+\midrule
+...coefficients...
+\bottomrule
+\end{tabular}
+```
+
+The float, caption, and notes around this body come from the canonical wrapper in
+`paper-organization.md` §3.
+
+- `\toprule` above column headers
+- `\midrule` below column headers (and to separate panels)
+- `\bottomrule` at the very end
+- `\cmidrule(lr){2-4}` for partial rules spanning column groups
+- **Never** use `\hline`, `|`, or any vertical rules
+
+### Coefficient Display
+
+- Point estimates on one row, standard errors in parentheses on the row below
+- Standard errors labeled in the table note (e.g., "Robust standard errors in parentheses" or "Clustered at municipality level")
+
+**Significance reporting depends on the target journal:**
+
+| Context | Convention |
+|---------|-----------|
+| **Working papers (default)** | Stars: `*` p < 0.10, `**` p < 0.05, `***` p < 0.01. Note at bottom: `\textit{Notes:} * p < 0.10, ** p < 0.05, *** p < 0.01` |
+| **AEA journals** (AER, AEJ:Applied, AEJ:Policy, AER:Insights) | No significance stars. Report standard errors in parentheses. Use exact p-values or confidence intervals for key results. See the [AEA Style Guide](https://www.aeaweb.org/journals/aeri/style-guide). |
+| **All other journals** | Stars acceptable. Follow journal-specific conventions in journal-profiles.md. |
+
+Working paper default example:
+```
+Treatment        & 0.045**  & 0.038*   & 0.052*** \\
+                 & (0.021)  & (0.020)  & (0.019)  \\
+```
+
+AEA journal example:
+```
+Treatment        & 0.045    & 0.038    & 0.052    \\
+                 & (0.021)  & (0.020)  & (0.019)  \\
+```
+
+### Column and Row Structure
+
+- **Column (1), (2), ...** headers in the first row after `\toprule`
+- **Dependent variable** stated in a spanning header or the first subheader row
+- **Variable names** left-aligned, human-readable (not raw R variable names)
+  - `Log wages` not `ln_wage_deflated`
+  - `Female` not `sex_2`
+  - `Years of education` not `educ_yrs`
+- **Numeric columns** right-aligned or decimal-aligned
+- **N**, **R²**, **Fixed effects** (Yes/No), **Controls** (Yes/No) at the bottom before `\bottomrule`
+
+### Panel Structure
+
+For tables with multiple panels:
+
+```latex
+\multicolumn{5}{l}{\textit{Panel A: Full sample}} \\
+\midrule
+...
+\\[0.5em]
+\multicolumn{5}{l}{\textit{Panel B: Male workers}} \\
+\midrule
+...
+```
+
+- Panel labels in italics, left-aligned, spanning all columns
+- `\midrule` after each panel label
+- Small vertical space (`\\[0.5em]`) between panels
+
+### Preferred R Packages
+
+**Primary: `modelsummary`**
+
+```r
+library(modelsummary)
+
+modelsummary(
+  models,
+  output   = "latex_tabular",  # bare tabular, no wrapper
+  stars    = c("*" = 0.10, "**" = 0.05, "***" = 0.01),  # set FALSE for AEA journals
+  coef_rename = c(
+    "treatment"  = "Treatment",
+    "log_income" = "Log income"
+  ),
+  gof_map = c("nobs", "r.squared", "adj.r.squared"),
+  escape  = FALSE
+)
+```
+
+**Alternative: `fixest::etable`**
+
+```r
+fixest::etable(
+  models,
+  tex      = TRUE,
+  style.tex = style.tex(
+    main     = "aer",
+    depvar.title = "",
+    fixef.title  = "",
+    yesNo    = c("Yes", "No")
+  ),
+  se.below = TRUE,
+  signif.code = c("***" = 0.01, "**" = 0.05, "*" = 0.10)  # omit for AEA journals
+)
+```
+
+**For summary / descriptive tables: `kableExtra`**
+
+```r
+library(kableExtra)
+
+kbl(df, format = "latex", booktabs = TRUE, escape = FALSE,
+    align = c("l", rep("c", ncol(df) - 1))) |>
+  kable_styling(latex_options = "hold_position")
+```
+
+### Typography
+
+- Serif font throughout (inherits from document class — no extra commands needed)
+- `\small` or `\footnotesize` for tables that need to fit within column width
+- Variable names in plain text, panel labels in `\textit{}`
+- Never bold table body content; bold only for rare emphasis in headers
+
+### Export
+
+```r
+# Write .tex fragment (no \begin{table} wrapper -- added in main.tex)
+writeLines(tex_output, here("paper", "tables", "04_estimation", "reg_main_specification.tex"))
+```
+
+- Output **bare `tabular` environment** (no `\begin{table}` float)
+- The paper's `main.tex` wraps it with `\begin{table}`, `\caption{}`, and `\input{}`
+- Write to `paper/tables/<producing script>/`
+
+### File Naming
+
+Folders follow the **Output Organization** setting in CLAUDE.md. The default, by-script, names each folder after the script that writes it (`tables/04_estimation/` for `scripts/R/04_estimation.R`), per `paper-organization.md` §6. With by-purpose (`tables/robustness/`), the script must name the file it writes, since `verify.py` traces an exhibit by folder name first and then by finding its filename in a script.
+
+Within a folder: `{table_type}_{content_description}.tex`
+
+- `sumstats_` for summary statistics
+- `balance_` for balance / pre-treatment tests
+- `reg_` for regression output
+- `did_` for difference-in-differences specific tables
+- `first_stage_` for IV first stage
+
+### Prohibited Patterns
+
+| Pattern | Reason |
+|---------|--------|
+| Title row inside the table | Titles go in `\caption{}`, not the table body |
+| Notes embedded in table body | Notes go below via `\begin{tablenotes}` |
+| `\hline` | Use `\toprule` / `\midrule` / `\bottomrule` (booktabs) |
+| Vertical rules (`\|` in column spec) | Never used in economics journals |
+| `stargazer` package | Deprecated workflow; use `modelsummary` or `fixest::etable` |
+| Raw variable names in labels | Human-readable labels required |
+| `xtable` without booktabs | Produces non-journal-quality output |
+| `\begin{table}` in R output | R exports bare `tabular`; float wrapper lives in `main.tex` |
+
+### Table Type Templates
+
+Use these as defaults. Adapt columns based on the paper's needs (e.g., add Min/Max, percentiles, or subgroup columns when substantively important).
+
+**Descriptive Statistics** (full-sample or appendix summary statistics; Table 1 follows `paper-organization.md` §2):
+```
+\toprule
+                        &  Mean   &  SD     \\
+\midrule
+\multicolumn{3}{l}{\textit{Continuous variables}} \\
+\quad Wages (USD)       &  45,230 &  12,400 \\
+\quad Years of education&  13.2   &  2.8    \\
+\quad Age               &  38.5   &  11.2   \\
+\\[0.5em]
+\multicolumn{3}{l}{\textit{Categorical variables (\%)}} \\
+\quad Female            &  48.2   &         \\
+\quad College degree    &  32.5   &         \\
+\bottomrule
+```
+- Default: Mean and SD in separate columns (never stacked with parentheses — that's for regression SEs)
+- Categorical/binary: percentage in Mean column, SD blank
+- Sample size stated once in table notes, not as a column
+- Add Min/Max only when the range is substantively important (RDD bandwidth, data coverage)
+
+**Regression Results:**
+```
+\toprule
+                        &  (1)    &  (2)    &  (3)    &  (4)    \\
+                        &  OLS    &  OLS    &  IV     &  IV     \\
+\midrule
+Treatment               &  0.045**&  0.038* &  0.052**&  0.041* \\
+                        & (0.021) & (0.020) & (0.025) & (0.022) \\
+\midrule
+Controls                &  No     &  Yes    &  No     &  Yes    \\
+Fixed Effects           &  No     &  Yes    &  No     &  Yes    \\
+Observations            &  10,000 &  10,000 &  10,000 &  10,000 \\
+R$^2$                   &  0.05   &  0.12   &         &         \\
+\bottomrule
+```
+- Coefficients on one row, standard errors in parentheses below
+- Stars: `*` p < 0.10, `**` p < 0.05, `***` p < 0.01
+- Bottom rows: Controls (Yes/No), Fixed Effects (Yes/No), Observations, R²
+
+**Multi-Outcome (Panel Structure):**
+```
+\toprule
+                        &  (1)    &  (2)    &  (3)    &  (4)    \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: Wages}} \\
+\midrule
+Treatment               &  0.045**&  0.038* &  0.052**&  0.041* \\
+                        & (0.021) & (0.020) & (0.025) & (0.022) \\
+\\[0.5em]
+\multicolumn{5}{l}{\textit{Panel B: Employment}} \\
+\midrule
+Treatment               &  0.021  &  0.033* &  0.015  &  0.028  \\
+                        & (0.018) & (0.017) & (0.020) & (0.019) \\
+\midrule
+Controls                &  No     &  Yes    &  No     &  Yes    \\
+Fixed Effects           &  No     &  Yes    &  No     &  Yes    \\
+Observations            &  10,000 &  10,000 &  10,000 &  10,000 \\
+\bottomrule
+```
+- Each outcome gets its own panel with same column structure
+- Panel labels in italics, left-aligned, spanning all columns
+- Controls/FE/Observations rows appear once at the bottom (shared across panels)
+
+**Appendix balance tests** (not Table 1, which has only treated and control columns — INV-24):
+```
+\toprule
+Variable                &  Treatment &  Control &  Difference &  SE     &  p-value \\
+\midrule
+Wages (USD)             &  45,800    &  44,650  &  1,150      &  (890)  &  0.197   \\
+Years of education      &  13.4      &  13.1    &  0.3        &  (0.2)  &  0.134   \\
+Female (\%)             &  47.8      &  48.6    &  -0.8       &  (1.2)  &  0.505   \\
+\bottomrule
+```
+
+**Robustness:**
+```
+\toprule
+                        &  (1)        &  (2)           &  (3)          &  (4)            \\
+                        &  Baseline   &  Alt. controls &  Alt. sample  &  Alt. estimator \\
+\midrule
+```
+- Column headers describe what changes across specifications
+- Same outcome variable across all columns
+
+---
+
+## 2. Figure Standards
+
+- **Never add titles or subtitles inside ggplot** — use `labs(title = NULL, subtitle = NULL)`
+- **Figure information goes in two places:**
+  1. **File name** — descriptive, e.g., `fig1_hispanic_enrollment_ascm.pdf`
+  2. **LaTeX `\caption{}`** — the authoritative title, numbered and editable without re-running R
+- **Panel labels are the exception** — "Panel A: Employment" inside multi-panel figures (via `patchwork`, `cowplot`, etc.) is fine since they identify sub-panels, not the whole figure
+- **Axis labels must be publication-quality** — "Employment Rate" not "emp_rate". Clean labels stay in the figure; titles and context go in the caption
+- **Use serif fonts** — figures should match the paper's body text. In ggplot, set `theme(text = element_text(family = "serif"))` or use `theme_minimal(base_family = "serif")`
+- **Show all years on the x-axis** when the panel spans ~20 years or fewer — use `scale_x_continuous(breaks = min_year:max_year)`. Only thin out labels when they overlap (roughly >20 ticks)
+- **Output PDF for figures** — vector graphics for LaTeX. Use `ggsave("fig.pdf")`. PNG only for raster content (maps, photos).
+- **Colorblind-friendly palettes** — use `scale_color_brewer(palette = "Set2")`, `viridis`, or similar. Never rely on red/green contrast alone.
+- **Color-independent design** — figures must be readable in grayscale. Combine color with shape (`shape` aesthetic) and linetype (`linetype` aesthetic) so series remain distinguishable without color.
+- **Figure width** — single-panel: `width=0.8\textwidth`. Side-by-side panels: `width=0.48\textwidth` each.
+
+---
+
+## 3. PDF Processing
+
+Read PDFs in `master_supporting_docs/` with the Read tool, passing `pages` ranges (up to 20 pages per
+call) for longer documents; charts and tables in the PDF are read directly. If a read fails, split
+the file with `gs` or `pdftk ... burst` and read the parts.
+
+---
+
+## 4. Exploration Folder Protocol
+
+**All experimental work goes into `explorations/` first.** Never directly into production folders.
+
+### Folder Structure
+
+```
+explorations/
+├── ACTIVE_PROJECTS.md
+├── [project]/
+│   ├── README.md          # Goal, status, findings
+│   ├── R/                 # Code (use _v1, _v2 for iterations)
+│   ├── scripts/           # Test scripts
+│   ├── output/            # Results
+│   └── SESSION_LOG.md     # Progress notes
+└── ARCHIVE/
+    ├── completed_[project]/
+    └── abandoned_[project]/
+```
+
+### Lifecycle
+
+1. **Create** — `mkdir -p explorations/[name]/{R,scripts,output}` + README from `templates/exploration-readme.md`
+2. **Develop** — work entirely within the exploration folder
+3. **Decide:**
+
+   - **Graduate to production** — copy to `R/`, `scripts/`; requires quality >= 80, tests pass, code clear. Move to `ARCHIVE/completed_[project]/`
+   - **Keep exploring** — document next steps in README
+   - **Abandon** — move to `ARCHIVE/abandoned_[project]/` with explanation (use `templates/archive-readme.md`)
+
+### Graduate Checklist
+
+- [ ] Quality score >= 80
+- [ ] All tests pass
+- [ ] Results replicate within tolerance
+- [ ] Code is clear without deep context
+- [ ] README explains approach and findings
+
+---
+
+## 5. Exploration Fast-Track
+
+**Lightweight workflow for experimental work.** Quality threshold: 60/100 (vs 80 for production). No planning needed.
+
+### Steps
+
+1. **Research value check** — Does this improve the project? If NO, don't build it.
+2. **Create folder** — `mkdir -p explorations/[name]/{R,scripts,output}` + README + SESSION_LOG.md
+3. **Code immediately** — no plan needed. Must-haves: code runs, results correct, goal documented. Not needed: Roxygen docs, full tests, perfect style.
+4. **Log progress** — append 2-3 lines to SESSION_LOG.md as you work
+5. **Decision point** — keep exploring, graduate to production (upgrade to 80/100), or archive with brief explanation
+
+### When to Stop (Kill Switch)
+
+At any point: stop, archive with note ("Attempted X, hit blocker Y"), move on. No guilt — exploration is inherently uncertain.

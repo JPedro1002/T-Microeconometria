@@ -1,0 +1,245 @@
+% =============================================================================
+% main.tex -- Q5: mini-artigo (Microeconometria 2026.2, IE-UFRJ)
+% Compilar a partir de paper/:  latexmk -pdf main.tex   (pdflatex + biber)
+% No Overleaf: subir a pasta paper/ e a pasta output/ (as tabelas e a figura
+% sao lidas de ../output/, onde o code/5_q5_mini_artigo.R as grava).
+% Limite do enunciado: 6 paginas sem contar referencias e apendice. As
+% tabelas e a figura principais ficam no corpo (dentro das 6 paginas); as
+% secoes em sections/ tem so texto.
+% =============================================================================
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage[font=small, labelfont=bf, skip=6pt]{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+\usepackage[backend=biber, style=authoryear, natbib=true, maxcitenames=2,
+            uniquename=false, uniquelist=false]{biblatex}
+\addbibresource{references.bib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[brazilian, nameinlink]{cleveref}
+\crefname{table}{Tabela}{Tabelas}
+\crefname{figure}{Figura}{Figuras}
+\crefname{section}{Seção}{Seções}
+\crefname{subsection}{Subseção}{Subseções}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\thepage}
+
+\setlist{itemsep=1pt, topsep=3pt}
+\setlength{\parskip}{1pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\newcommand{\outdir}{../output}
+
+\title{O terceiro filho estabiliza a união?\\
+\large Evidência do Censo 2010 com o sexo dos dois primeiros filhos}
+\author{João Lopes \quad João Guilherme Dias\thanks{Instituto de Economia,
+UFRJ. Microeconometria (Graduação), 2026.2. Trabalho feito com assistência
+de IA (Claude Code); prompts e decisões em \texttt{prompts.md} e
+\texttt{MEMORY.md}.}}
+\date{Dezembro de 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent Estimamos o efeito de um terceiro filho sobre a estabilidade
+conjugal das mães brasileiras com dados do Censo de 2010. Usamos a
+composição por sexo dos dois primeiros filhos como instrumento para ter um
+terceiro e separamos o instrumento em dois meninos e duas meninas, porque
+ter filhas pode afetar a união diretamente. Na especificação principal, que
+compara famílias com dois meninos e com um menino e uma menina, o efeito
+sobre a probabilidade de a mãe viver sem cônjuge é de 3,8 pontos
+percentuais, com erro-padrão de 4,1: não é significativo, e o intervalo de
+confiança não descarta nem efeito nulo nem um aumento maior que a média. As
+estimativas com duas meninas são maiores e significativas. Mostramos que a guarda dos filhos depois da separação
+depende do sexo deles e que restringir a amostra às mães com todos os
+filhos em casa elimina a rejeição do teste de sobreidentificação.
+\end{abstract}
+
+\noindent\textbf{JEL:} J12, J13, C26.\quad
+\textbf{Palavras-chave:} fecundidade, estabilidade conjugal, variáveis
+instrumentais, LATE, Censo.
+
+\vspace{0.3em}
+
+\input{sections/introduction}
+\input{sections/data}
+\input{sections/strategy}
+
+% ---------------------------------------------------------------------------
+% TABELAS E FIGURA PRINCIPAIS (no corpo, dentro do limite de 6 paginas)
+% ---------------------------------------------------------------------------
+\begin{table}[t]
+\small
+\centering
+\begin{threeparttable}
+\caption{Primeiro estágio e forma reduzida}
+\label{tab:primeiro}
+\input{\outdir/q5_primeiro_estagio.tex}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notas:} MQO com peso amostral. Amostra principal: mães de 21 a
+35 anos, responsáveis ou cônjuges, com dois filhos ou mais, todos no
+domicílio (Censo 2010). Coluna~1: primeiro estágio; colunas~2 a~4: forma
+reduzida. Referência: dois primeiros filhos de sexos diferentes.
+Controles: sexo do 1º filho, idade da mãe, idade ao 1º filho, cor ou raça
+e efeitos fixos de UF. Erros-padrão robustos entre parênteses. *
+$p<0{,}10$; ** $p<0{,}05$; *** $p<0{,}01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[t]
+\small
+\centering
+\begin{threeparttable}
+\caption{Efeito do terceiro filho sobre a situação conjugal da mãe}
+\label{tab:resultados}
+\input{\outdir/q5_resultados.tex}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notas:} Amostra, controles e peso da \cref{tab:primeiro}.
+Coluna~1: MQO. Colunas~2 a~4: 2SLS com três filhos ou mais instrumentado
+por dois meninos (coluna~2, principal, duas meninas como controle: MM
+contra MF), por duas meninas (coluna~3, dois meninos como controle: FF
+contra FM) ou pelos dois (coluna~4). O $p$-valor de sobreidentificação é o
+do controle duas meninas na coluna~2. $F$: Wald robusto do primeiro
+estágio. Erros-padrão robustos entre parênteses. * $p<0{,}10$; **
+$p<0{,}05$; *** $p<0{,}01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[t]
+\small
+\centering
+\begin{threeparttable}
+\caption{Teste de falsificação: balanceamento entre MM e MF}
+\label{tab:balanceamento}
+\input{\outdir/q5_balanceamento.tex}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notas:} Mães da amostra principal com 1º filho menino. MM:
+dois meninos; MF: menino e depois menina. Médias com peso amostral.
+Diferença e erro-padrão robusto da regressão de cada característica no
+indicador MM; o $F$ conjunto testa se as características, juntas, preveem
+MM.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\caption{Três filhos ou mais e mãe sem cônjuge, por sexo dos dois primeiros
+filhos}
+\label{fig:composicao}
+\includegraphics[width=0.62\textwidth]{\outdir/q5_composicao.pdf}
+\par\vspace{2pt}
+\begin{minipage}{0.9\textwidth}
+\footnotesize \textit{Notas:} Proporções com peso amostral e intervalos de
+95\%, na amostra principal (Censo 2010). M: menino; F: menina; a ordem é a
+de nascimento. O painel da esquerda mostra o primeiro estágio (o terceiro
+filho é mais provável quando os dois primeiros são do mesmo sexo); o da
+direita, a forma reduzida para viver sem cônjuge.
+\end{minipage}
+\end{figure}
+
+\input{sections/results}
+\input{sections/response}
+\input{sections/conclusion}
+
+\clearpage
+\begin{singlespace}
+\small
+\printbibliography[title=Referências]
+\end{singlespace}
+
+% ---------------------------------------------------------------------------
+% APENDICE (nao conta no limite de paginas)
+% ---------------------------------------------------------------------------
+\clearpage
+\appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{table}{0}
+\section*{Apêndice}
+\addcontentsline{toc}{section}{Apêndice}
+
+\begin{table}[H]
+\small
+\centering
+\begin{threeparttable}
+\caption{Balanceamento entre mesmo sexo e sexo misto}
+\label{tab:balanceamento_ap}
+\input{\outdir/q5_balanceamento_apendice.tex}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notas:} Amostra principal. Compara mães cujos dois primeiros
+filhos são do mesmo sexo (MM ou FF) com as de sexo misto (MF ou FM), o
+contraste do instrumento original de \citet{angrist1998}. Mesma construção
+da \cref{tab:balanceamento}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[H]
+\small
+\centering
+\begin{threeparttable}
+\caption{Robustez: 2SLS com dois meninos (MM) e com duas meninas (FF)}
+\label{tab:robustez}
+\input{\outdir/q5_robustez.tex}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notas:} Cada célula é o coeficiente 2SLS de três filhos ou
+mais. Colunas MM: dois meninos como instrumento (especificação principal);
+colunas FF: duas meninas. Painel~A: amostra principal. Painel~B: amostra
+completa, sem exigir todos os filhos em casa. Painel~C: amostra principal
+sem famílias recompostas (mãe com cônjuge e filho de outra relação).
+Painel~D: amostra principal sem o controle de idade ao 1º filho. Painel~E:
+amostra principal com erros-padrão agrupados por município (nos Painéis~A
+a~D, robustos a heterocedasticidade). Controles e peso como na
+\cref{tab:resultados}. * $p<0{,}10$; ** $p<0{,}05$; *** $p<0{,}01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[H]
+\small
+\centering
+\begin{threeparttable}
+\caption{Teste de seleção: o sexo dos filhos prevê filho vivo fora de
+casa?}
+\label{tab:selecao}
+\input{\outdir/q5_selecao.tex}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notas:} Amostra completa (727.773 mães; 719.889 com
+informação de filhos vivos). Colunas~1 a~3: a mãe tem algum filho vivo,
+algum menino vivo ou alguma menina viva fora do domicílio (filhos vivos
+declarados maiores que os filhos no domicílio). Coluna~4: critério de
+entrada na amostra principal (filhos nascidos vivos iguais aos filhos no
+domicílio). MQO com os mesmos controles e peso da \cref{tab:primeiro};
+erros-padrão robustos. Referência: dois primeiros filhos de sexos
+diferentes. * $p<0{,}10$; ** $p<0{,}05$; ***
+$p<0{,}01$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\end{document}

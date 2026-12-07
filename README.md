@@ -4,20 +4,19 @@ Instituto de Economia, UFRJ — Profs. Vitor Pereira e Romero Rocha
 
 ## Grupo
 
-- João Lopes — *email*
-- *Nome da dupla* — *email*
+- João Lopes 
+- João Guilherme Dias 
 
-Aluno representante na entrega (Classroom): *nome*
 
 ## Bases de dados
 
 | Questão | Base | Fonte | Arquivo em `input/` |
 |---|---|---|---|
-| Q1 | Progresa (1997–2000) | Portal de Prospera | *preencher* |
-| Q2 | RAIS Vínculos 2019, município do Rio de Janeiro | basedosdados.org (`br_me_rais.microdados_vinculos`) | *preencher* |
-| Q3 | PNAD Contínua 2019, visita anual | basedosdados.org / IBGE | *preencher* |
-| Q4 | SIA-SUS 2010–2018 + adesão ao Mais Médicos | basedosdados.org / *fonte da adesão* | *preencher* |
-| Q5 | *Mini-artigo* | *preencher* | *preencher* |
+| Q1 | Progresa (1997–2000) | Portal de Prospera | `progresa_sample.csv` |
+| Q2 | RAIS Vínculos 2019, município do Rio de Janeiro | basedosdados.org (`br_me_rais.microdados_vinculos`) | `rais_rj_2019_amostra.csv` |
+| Q3 | PNAD Contínua 2019, visita anual | basedosdados.org / IBGE | `pnadc_2019_visita1.csv` (ou o ZIP da PNAD 2019 + `input_PNADC_2019_visita1_*.txt`) |
+| Q4 | SIA-SUS 2010–2018 + adesão ao Mais Médicos | basedosdados.org / *fonte da adesão* | `q4_tabnet/*.html` (27 UFs), `q4_censo_2010.json`, `q4_estimativas_ibge.json`, `q4_adesao_mattos_mazetto.dta`, `q4_pmm_serie_historica.csv.zip` |
+| Q5 | Censo Demográfico 2010, amostra, pessoas (mini-artigo: terceiro filho e estabilidade conjugal) | IBGE, via pacote `censobr` (baixado automaticamente pelo script) | `input/censobr/` |
 
 Os dados originais ficam em `input/` e nunca são alterados. `input/` e `tmp/` estão no `.gitignore`.
 
@@ -30,6 +29,10 @@ Os dados originais ficam em `input/` e nunca são alterados. `input/` e `tmp/` e
 ├── tmp/       bases intermediárias (não versionadas)
 ├── output/    tabelas e gráficos
 ├── misc/      enunciado, artigos, anotações
+├── paper/     mini-artigo da Q5 (main.tex, sections/, references.bib, main.pdf)
+├── quality_reports/   pareceres adversariais da Q5, em ordem cronológica
+├── RESEARCH_BRIEF.md  pergunta, dados e estratégia da Q5
+├── MEMORY.md      trilha de decisões da Q5
 ├── prompts.md     prompts usados na Q5 (obrigatório)
 └── REFLEXAO.md    reflexão sobre o uso de IA na Q5
 ```
@@ -44,7 +47,6 @@ Os dados originais ficam em `input/` e nunca são alterados. `input/` e `tmp/` e
    3. `3_q3_matching_dml.R`
    4. `4_q4_mais_medicos.R`
    5. `5_q5_mini_artigo.R`
-# T-Microeconometria
 
 ## Reproduzir a questão 4
 
@@ -89,3 +91,19 @@ O comando usa também os pacotes `haven`, `jsonlite`, `fixest`, `did` e `modelsu
 As duas estimações usam o mesmo painel balanceado e o ano anterior ao primeiro registro
 como referência. Os intervalos do TWFE são pontuais e os de Callaway e
 Sant'Anna formam uma banda simultânea.
+
+## Reproduzir a questão 5
+
+Na primeira execução, o `censobr` baixa o arquivo de pessoas da amostra do
+Censo 2010 para `input/censobr/` (cerca de 800 MB); depois ele é lido do
+disco. O script grava a base em `tmp/q5_base.rds`, as tabelas em
+`output/q5_*.tex` e a figura em `output/q5_composicao.pdf`. Para rodar
+apenas esta questão, execute na raiz do projeto:
+
+```sh
+Rscript -e 'library(data.table); library(fixest); library(arrow); library(tidyverse); INPDIR <- "input"; TMPDIR <- "tmp"; OUTDIR <- "output"; source("code/5_q5_mini_artigo.R")'
+```
+
+O artigo é compilado a partir de `paper/` com `latexmk -pdf main.tex`
+(pdfLaTeX + biber). As tabelas e a figura são lidas de `../output/`; no
+Overleaf, suba as pastas `paper/` e `output/` mantendo essa estrutura.

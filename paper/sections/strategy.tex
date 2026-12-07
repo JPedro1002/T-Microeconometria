@@ -1,0 +1,122 @@
+% =============================================================================
+% strategy.tex -- Estrategia de identificacao
+% Conteudo revisado pelo grupo (prompt 4 do prompts.md); numeros da amostra
+% principal "todos os filhos nascidos vivos em casa" (prompt 7). Versao
+% enxugada para caber em 6 paginas (prompt 9): mesmo conteudo, menos texto.
+% =============================================================================
+
+\section{Estratégia de identificação}
+\label{sec:estrategia}
+
+\paragraph{Fonte de variação.} Comparar mães com três filhos ou mais e com
+dois filhos não identifica o efeito do terceiro filho: a decisão de ter mais
+filhos e a estabilidade do casal dependem de fatores comuns não observados,
+como preferências e qualidade do relacionamento. Como muitos casais querem
+filhos dos dois sexos, a composição por sexo dos dois primeiros filhos
+desloca a fecundidade: a proporção com três filhos ou mais é de cerca de
+33\% nas composições mistas (MF e FM) e de 36\% a 37\% em MM e FF
+(\cref{fig:composicao}). Seja $D_i$ o indicador de três filhos ou mais,
+$MM_i$ e $FF_i$ os de dois meninos e duas meninas, $M1_i$ o de primeiro
+filho menino e $X_i$ os controles. O primeiro estágio e a equação
+estrutural são
+\begin{align}
+  D_i &= \pi_1 MM_i + \pi_2 FF_i + \gamma M1_i + X_i'\delta + \alpha_{uf} + v_i, \\
+  Y_i &= \beta D_i + \lambda M1_i + \rho FF_i + X_i'\theta + \alpha_{uf} + \varepsilon_i,
+\end{align}
+em que $Y_i$ é um dos três resultados e $\alpha_{uf}$ o efeito fixo de UF.
+Na especificação principal, só $MM_i$ é instrumento e $FF_i$ entra como
+controle nas duas equações. Como $M1_i$ também é controlado, a variação que
+identifica $\beta$ vem das famílias cujo primeiro filho é menino: compara-se
+MM com MF. As especificações com $FF_i$ como instrumento (sozinho, com
+$MM_i$ como controle, ou junto com $MM_i$) são reportadas para comparação. Os erros-padrão são robustos a
+heterocedasticidade.
+
+\paragraph{Independência.} O sexo de cada filho é, na prática, um sorteio
+da natureza. Como a especificação principal compara MM com MF, o
+balanceamento relevante é entre esses dois grupos
+(\cref{tab:balanceamento}; mesmo sexo contra misto no apêndice). Idade da
+mãe e raça não diferem. A idade ao primeiro filho difere: as mães MM
+tiveram o primeiro filho 0,049 ano mais tarde (cerca de 18 dias,
+$p < 0{,}001$), e o teste $F$ conjunto rejeita o balanceamento
+($F = 3{,}05$, $p = 0{,}009$); o mesmo ocorre entre mesmo sexo e misto.
+Pode refletir variação da razão de sexo ao nascer com a idade da mãe ou
+erro na idade declarada. A diferença é pequena e essa variável é controle
+em todas as regressões; sem ela, a estimativa principal para viver
+sem cônjuge passa de 0,038 para 0,030, cerca de um quinto do erro-padrão
+(\cref{tab:robustez}, Painel~D). A principal ameaça seria a seleção do
+sexo por aborto, ilegal e rara no Brasil. Os dados são compatíveis com
+isso: a proporção de meninos é de 0,514 entre os primeiros filhos e de
+0,509 entre os segundos, perto da razão natural de cerca de 0,51.
+
+\paragraph{Relevância.} Dois meninos aumentam a probabilidade de um
+terceiro filho em 3,3 pontos percentuais (\cref{tab:primeiro}); o $F$
+robusto do primeiro estágio é 308, muito acima dos limiares usuais para
+instrumentos fracos.
+
+\paragraph{Exclusão.} Dois meninos, em vez de um menino e uma menina, só
+afetam a situação conjugal por meio do terceiro filho. Há duas ameaças:
+(i) irmãos do mesmo sexo geram economias de escala (dividem quarto, roupas
+e brinquedos; \citealp{rosenzweig2000}), o que reduz o custo da família e
+poderia aliviar tensões no casal; (ii) se filhos homens prendem o pai à
+família \citep{dahl2008}, um segundo menino poderia estabilizar a união.
+Como MM e MF têm o primeiro filho menino, a especificação principal
+neutraliza o sexo do primeiro filho, mas não o do segundo. As duas ameaças
+tornam a união mais estável nas famílias MM: se existirem, $\hat\beta$ fica
+viesado para baixo, e um efeito perto de zero deve ser lido como um limite
+inferior do efeito do terceiro filho sobre a dissolução da união.
+
+\paragraph{Monotonicidade.} Não há \emph{defiers}: nenhuma família que teria
+o terceiro filho depois de um casal deixa de tê-lo justamente porque teve
+dois meninos (por medo de vir mais um menino). Quem desiste de tentar uma
+menina depois de dois meninos pararia em dois de todo modo: é
+\emph{never-taker}, não \emph{defier}.
+
+\paragraph{Estimando.} Sob essas hipóteses, o 2SLS estima um LATE para as
+\emph{compliers}: mães que tiveram o terceiro filho porque os dois primeiros
+eram meninos e que parariam em dois se tivessem um casal. Pelo primeiro
+estágio, elas são cerca de 3\% das famílias com primeiro filho menino. O
+resultado vale para famílias em dúvida entre parar no segundo filho ou ter
+o terceiro, e não para um terceiro filho não planejado. Como a amostra só
+tem mães responsáveis ou cônjuges e com todos os filhos em casa, ficam de
+fora mães que voltaram a morar com os pais ou cujos filhos moram com o pai,
+o que limita a validade externa.
+
+\subsection{O problema de duas meninas}
+\label{sec:duas_meninas}
+
+
+O instrumento original junta MM e FF em um indicador de mesmo sexo. Para
+estabilidade conjugal, isso é arriscado: \citet{dahl2008} mostram que pais
+americanos se casam e permanecem casados com mais frequência quando têm
+filhos homens. Os dados sugerem que os dois instrumentos não contam a mesma
+história: a proporção de mães sem cônjuge é quase igual em MF e MM (10,5\%
+e 10,6\%), embora MM aumente a chance de um terceiro filho, e é maior quando
+o primeiro filho é menina (11,1\% em FM e 11,4\% em FF;
+\cref{fig:composicao}). O 2SLS com duas meninas é 0,102, contra 0,038 com
+dois meninos. Na amostra principal, porém, o teste de sobreidentificação
+não rejeita que os dois instrumentos impliquem o mesmo efeito
+($p = 0{,}275$); na amostra completa, que inclui mães com filhos fora de
+casa, ele rejeita ($p = 0{,}017$; \cref{tab:robustez},
+Painel~B).\footnote{O teste de Sargan do \texttt{fixest} não é válido com
+peso amostral e supõe homocedasticidade. Usamos a versão robusta: na
+especificação com dois meninos como instrumento, testamos se o coeficiente
+do controle duas meninas é zero.}
+
+A diferença tem pelo menos três leituras: (1)~\emph{efeito direto das
+filhas} sobre a união, e $FF_i$ viola a exclusão; (2)~\emph{compliers
+diferentes}: com efeitos heterogêneos, cada instrumento identifica um LATE
+diferente, e os dois podem ser válidos; (3)~\emph{seleção da amostra}:
+depois da separação, meninos vão morar com o pai com mais frequência, e as
+mães sem cônjuge observadas com os filhos tendem a ser mães de meninas, o
+que infla o efeito medido com duas meninas. Na \cref{tab:primeiro}, ter o
+primeiro filho menino reduz em 0,56 p.p.\ a chance de a mãe viver sem
+cônjuge ($p<0{,}01$), uma evidência direta do resultado de
+\citet{dahl2008} no Brasil, que reforça a leitura (1). Quando exigimos todos os filhos
+em casa, a diferença entre as duas estimativas cai de 0,14 para 0,06, o que
+indica que a seleção explica parte dela; a não rejeição do teste, que tem
+pouco poder, não prova que os efeitos sejam iguais. As três leituras não
+podem ser separadas com os nossos dados. Por isso, tomamos a especificação com dois meninos como principal:
+ela não depende de $FF_i$ satisfazer a exclusão, compara famílias com o
+mesmo sexo do primeiro filho e tende a subestimar o efeito, não a
+superestimá-lo. O custo é precisão: o intervalo de 95\% para viver sem
+cônjuge vai de cerca de $-0{,}04$ a $0{,}12$, para uma média de 0,109.
