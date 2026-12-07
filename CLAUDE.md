@@ -36,13 +36,13 @@ dois primeiros filhos (dois meninos / duas meninas) como instrumento.
 ## Quality gates
 - nota agregada >= 95; componentes >= 80
 
-## Estado atual do projeto <-- ATUALIZAR a cada sessão
+## Estado atual do projeto 
 - Feito (06/12/2026): Q5 com código rodando pelo `_master.R`; códigos do
   Censo conferidos no dicionário do IBGE (V6633, V6641, V6642, V0637,
   V0640, V0502 corretos); tabelas e figura com vírgula decimal; artigo em
   `paper/main.pdf` (6 pág. + referências + apêndice); 3 rodadas
   adversariais em `quality_reports/` (última sem FATAL); Resposta ao
-  parecerista; REFLEXAO.md reescrita; prompts.md com entradas 1 a 10;
+  parecerista; REFLEXAO.md reescrita; prompts.md com entradas 1 a 7;
   README com os arquivos de input de todas as questões.
 - Falta (grupo): revisar os três trechos [REVISAR PELO GRUPO] (strategy,
   results, conclusion); conferir os [CONFERIR] em prompts.md e a
